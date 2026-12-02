@@ -10,7 +10,9 @@ import {
 } from 'react-router-dom';
 import './App.css';
 import CheckoutPage from './components/CheckoutPage';
+import OurStoryPage from './components/OurStoryPage';
 import OrderConfirmation from './components/OrderConfirmation';
+import SizeGuide from './components/SizeGuide';
 import ShoppingBag from './components/ShoppingBag';
 import { CartProvider, useCart } from './context/CartContext';
 import products from './data/products';
@@ -64,7 +66,7 @@ function ColorSelector({
   );
 }
 
-function SizeSelector({ sizes, selectedSize, onSelect }) {
+function SizeSelector({ sizes, selectedSize, onSelect, onOpenGuide }) {
   if (sizes.length === 1) {
     return (
       <div className="size-selector single-size">
@@ -78,7 +80,11 @@ function SizeSelector({ sizes, selectedSize, onSelect }) {
     <div className="size-selector">
       <div className="size-selector-heading">
         <p className="detail-label">Size</p>
-        <button className="text-link size-guide" type="button">
+        <button
+          className="text-link size-guide"
+          onClick={onOpenGuide}
+          type="button"
+        >
           Size guide
         </button>
       </div>
@@ -158,6 +164,7 @@ function Storefront({ onAddToBag }) {
     Object.fromEntries(products.map((product) => [product.id, product.sizes[0]])),
   );
   const [screen, setScreen] = useState('collection');
+  const [isSizeGuideOpen, setIsSizeGuideOpen] = useState(false);
 
   useEffect(() => {
     if (new URLSearchParams(location.search).get('screen') === 'collection') {
@@ -192,6 +199,7 @@ function Storefront({ onAddToBag }) {
   }
 
   return (
+    <>
       <main>
         {screen === 'collection' ? (
           <>
@@ -295,6 +303,7 @@ function Storefront({ onAddToBag }) {
                       [activeProduct.id]: size,
                     }))
                   }
+                  onOpenGuide={() => setIsSizeGuideOpen(true)}
                   selectedSize={selectedSize}
                   sizes={activeProduct.sizes}
                 />
@@ -338,12 +347,24 @@ function Storefront({ onAddToBag }) {
 
         <section aria-label="Charlotte Folk" className="brand-note" id="story">
           <p className="eyebrow">A little more considered</p>
-          <p>Pieces to feel good in, and feel like you.</p>
+          <h2>Pieces to feel good in, and feel like you.</h2>
+          <p className="brand-note-copy">
+            Charlotte Folk is about easy everyday pieces with thoughtful details
+            and room for personal style. We believe getting dressed should feel
+            comfortable, uncomplicated, and unmistakably you.
+          </p>
           <Link onClick={showCollection} to="/?screen=collection">
-            Explore Charlotte Folk
+            Explore the collection
           </Link>
         </section>
       </main>
+      {isSizeGuideOpen && (
+        <SizeGuide
+          onClose={() => setIsSizeGuideOpen(false)}
+          sizes={activeProduct.sizes}
+        />
+      )}
+    </>
   );
 }
 
@@ -370,7 +391,7 @@ function SiteHeader({ onOpenBag }) {
       </Link>
       <nav aria-label="Main navigation" className="main-navigation">
         <Link to="/?screen=collection">Shop all</Link>
-        <Link to="/#story">Our story</Link>
+        <Link to="/our-story">Our story</Link>
       </nav>
       <button
         aria-label={`Open shopping bag, ${itemCount} items`}
@@ -402,6 +423,7 @@ function AppRoutes() {
           element={<Storefront onAddToBag={addToBag} />}
           path="/"
         />
+        <Route element={<OurStoryPage />} path="/our-story" />
         <Route element={<CheckoutPage />} path="/checkout" />
         <Route
           element={<OrderConfirmation />}

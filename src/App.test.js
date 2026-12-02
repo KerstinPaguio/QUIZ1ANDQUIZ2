@@ -68,3 +68,37 @@ test('shows a single-color product without swatch controls', () => {
     }),
   ).not.toBeInTheDocument();
 });
+
+test('opens the Our Story page and returns to the collection without reloading', () => {
+  render(<App />);
+
+  fireEvent.click(screen.getByRole('link', { name: 'Our story' }));
+
+  expect(
+    screen.getByRole('heading', { name: /Everyday pieces, made to feel like you/ }),
+  ).toBeInTheDocument();
+  expect(window.location.pathname).toBe('/our-story');
+
+  fireEvent.click(screen.getByRole('link', { name: 'Explore the collection' }));
+
+  expect(
+    screen.getByRole('heading', { name: 'The Charlotte Folk edit' }),
+  ).toBeInTheDocument();
+});
+
+test('opens and closes the size guide dialog', () => {
+  render(<App />);
+
+  fireEvent.click(
+    screen.getByRole('button', { name: 'View Slim-Fit Short-Sleeve Top' }),
+  );
+  fireEvent.click(screen.getByRole('button', { name: 'Size guide' }));
+
+  const dialog = screen.getByRole('dialog', { name: 'Size guide' });
+  expect(within(dialog).getByText('XS')).toBeInTheDocument();
+  expect(within(dialog).getByText('2XL')).toBeInTheDocument();
+
+  fireEvent.keyDown(window, { key: 'Escape' });
+
+  expect(screen.queryByRole('dialog', { name: 'Size guide' })).not.toBeInTheDocument();
+});
