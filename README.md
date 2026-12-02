@@ -24,7 +24,7 @@ responsive product details, size selection, and a visible bag summary make the
 color choice easier to understand on desktop and mobile. The original listing
 is provided for reference; this project is not affiliated with Charlotte Folk.
 
-**Current website:** [https://charlottefolk.com](https://charlottefolk.com)  
+**Current website:** [https://charlottefolk.co](https://charlottefolk.co)  
 **Product and color references:**
 [Charlotte Folk product catalog](https://charlottefolk.co/collections/all) and
 [Slim-Fit Short-Sleeve Top](https://charlottefolk.co/products/slim-fit-short-sleeve-top)
