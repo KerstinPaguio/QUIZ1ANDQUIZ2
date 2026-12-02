@@ -1,3 +1,4 @@
+
 # Charlotte Folk — color selector storefront
 
 A responsive, single-page Charlotte Folk storefront built with React and
@@ -111,3 +112,4 @@ npm run build
   components or other UI component libraries.
 - The product image assets are hosted on Charlotte Folk's official Shopify
   image CDN and require an internet connection to load.
+
